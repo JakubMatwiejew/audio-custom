@@ -12,7 +12,7 @@
 // insert into waitlist_signups (row level security), never read.
 
 window.AC_WAITLIST = {
-  supabaseUrl: "",
+  supabaseUrl: "https://fgsmcozwuhwvslucvhvn.supabase.co",
   supabaseAnonKey: "sb_publishable_HENTek9QNrmmnxrY8cttIg_HHSbMeFr",
 
   products: [
