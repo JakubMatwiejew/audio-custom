@@ -94,17 +94,20 @@ PRODUCTS = [
         "waitlist": "mpc2000xl-case",
         "brand": "Akai",
         "model": "MPC2000XL",
-        "kind": "enclosure clone",
+        "kind": "replacement enclosure",
         "status": "in-progress",
         "part_word": "enclosure",
-        "title": "Akai MPC2000XL Enclosure Clone (In Progress) | Audio Custom",
-        "description": "A sheet-metal clone of the Akai MPC2000XL top enclosure, in progress. See the technical drawings and key dimensions, and join the waitlist.",
-        "h1": "MPC2000XL <em>enclosure clone.</em>",
-        "lead": "A new sheet-metal top enclosure for the Akai MPC2000XL, for units with a cracked, worn or missing original. We're working on it now: the drawings below come from our own CAD model.",
+        "title": "Akai MPC2000XL Replacement Top Panel &amp; Enclosure | Audio Custom",
+        "description": "Sheet-metal replacement top panel and enclosure for the Akai MPC2000XL, for cracked, worn or missing cases. In progress: see the drawings and join the waitlist.",
+        "crumb": "MPC2000XL replacement enclosure",
+        "og": ("/og-mpc2000xl-enclosure.jpg", 1200, 630, "Technical drawing of the Akai MPC2000XL replacement top panel and enclosure by Audio Custom"),
+        "h1": "MPC2000XL <em>replacement top panel &amp;&nbsp;enclosure.</em>",
+        "lead": "A new sheet-metal replacement case for the Akai MPC2000XL: the top panel, or faceplate, with its folded side walls, for units with a cracked, worn or missing original. We're working on it now: the drawings below come from our own CAD model.",
+        "thumb_labels": ["Show drawing 1: top view, side profile and rear view", "Show drawing 2: flat pattern"],
         "gallery_contain": True,
         "images": [
-            ("/mpc2000xl-drawing-dimensions.png", "Technical drawing of the Akai MPC2000XL enclosure clone: top view with cut-out dimensions, side profile and rear view", 1631, 1299),
-            ("/mpc2000xl-drawing-flat-pattern.png", "Flat pattern of the Akai MPC2000XL enclosure clone, 587.48 by 330.82 mm, before bending", 1882, 1122),
+            ("/mpc2000xl-drawing-dimensions.png", "Technical drawing of the Akai MPC2000XL replacement enclosure: top view with cut-out dimensions, side profile and rear view", 1631, 1299),
+            ("/mpc2000xl-drawing-flat-pattern.png", "Flat pattern of the Akai MPC2000XL replacement enclosure, 587.48 by 330.82 mm, before bending", 1882, 1122),
         ],
         "spec": [
             ("Fits", "Akai MPC2000XL"),
@@ -125,8 +128,8 @@ PRODUCTS = [
         "drawings_h2": "From our <em>CAD model.</em>",
         "drawings_intro": "These are the working drawings of our own model, shown as they are. The enclosure is in progress, so treat the numbers as current, not final. All dimensions in millimetres.",
         "drawings": [
-            ("/mpc2000xl-drawing-dimensions.png", "Technical drawing of the Akai MPC2000XL enclosure clone: top view with cut-out dimensions, side profile and rear view", 1631, 1299, "Top view, side profile and rear view"),
-            ("/mpc2000xl-drawing-flat-pattern.png", "Flat pattern of the Akai MPC2000XL enclosure clone, 587.48 by 330.82 mm, before bending", 1882, 1122, "Flat pattern · 587.48 × 330.82 mm"),
+            ("/mpc2000xl-drawing-dimensions.png", "Technical drawing of the Akai MPC2000XL replacement enclosure: top view with cut-out dimensions, side profile and rear view", 1631, 1299, "Top view, side profile and rear view"),
+            ("/mpc2000xl-drawing-flat-pattern.png", "Flat pattern of the Akai MPC2000XL replacement enclosure, 587.48 by 330.82 mm, before bending", 1882, 1122, "Flat pattern · 587.48 × 330.82 mm"),
         ],
         "dims_intro": "The main dimensions as drawn on our model, in millimetres. In progress: they may still change.",
         "dims": [
@@ -174,8 +177,12 @@ CATALOGUE = [
 ]
 
 # ---------------------------------------------------------------- shared parts
-def head(title, description, path, jsonld):
+DEFAULT_OG = ("/og-image.jpg", 1200, 630, "Restored Roland Jupiter-8 panel by Audio Custom")
+
+def head(title, description, path, jsonld, og=DEFAULT_OG):
     url = SITE + path
+    og_src, og_w, og_h, og_alt = og
+    desc = html.escape(description)
     blocks = "\n".join('<script type="application/ld+json">\n' + json.dumps(j, ensure_ascii=False, indent=2) + "\n</script>" for j in jsonld)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -183,16 +190,24 @@ def head(title, description, path, jsonld):
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
-<meta name="description" content="{html.escape(description)}" />
+<meta name="description" content="{desc}" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="{url}" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{url}" />
 <meta property="og:title" content="{title}" />
-<meta property="og:description" content="{html.escape(description)}" />
-<meta property="og:image" content="{SITE}/og-image.jpg" />
+<meta property="og:description" content="{desc}" />
+<meta property="og:image" content="{SITE}{og_src}" />
+<meta property="og:image:width" content="{og_w}" />
+<meta property="og:image:height" content="{og_h}" />
+<meta property="og:image:alt" content="{html.escape(og_alt)}" />
 <meta property="og:site_name" content="Audio Custom" />
+<meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{title}" />
+<meta name="twitter:description" content="{desc}" />
+<meta name="twitter:image" content="{SITE}{og_src}" />
+<meta name="twitter:image:alt" content="{html.escape(og_alt)}" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -318,7 +333,7 @@ def product_page(p):
     thumbs = ""
     if len(p["images"]) > 1:
         thumbs = '<div class="pg-thumbs">' + "".join(
-            f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-src="{s}" data-alt="{html.escape(a)}" aria-label="Show photo {i + 1}"><img src="{s}" alt="" width="{iw}" height="{ih}" loading="lazy" /></button>'
+            f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-src="{s}" data-alt="{html.escape(a)}" aria-label="{html.escape(p["thumb_labels"][i]) if p.get("thumb_labels") else f"Show photo {i + 1}"}"><img src="{s}" alt="" width="{iw}" height="{ih}" loading="lazy" /></button>'
             for i, (s, a, iw, ih) in enumerate(p["images"])) + "</div>"
     spec = "\n".join(f"        <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["spec"])
     why = "\n".join(f"      <p>{t}</p>" for t in p["why"])
@@ -332,16 +347,25 @@ def product_page(p):
         desc = ("Metal replacement faceplate." if st == "available"
                 else f'Cloned in metal for units with damaged, worn or missing originals. <a class="text-link" href="/waitlist/?product={wl}">Join the waitlist</a>')
         rows.append(f'    <div class="rep-row{" soon" if st != "available" else ""}">\n      <h3>{name}</h3>\n      <p>{desc}</p>\n      {pill}\n    </div>')
-    crumb_items = [("Home", "/"), ("Replacement panels", "/#replacement"), (p["model"].replace("-", "&#8209;"), path)]
-    product_ld = {
-        "@context": "https://schema.org", "@type": "Product",
-        "name": name_plain, "description": p["description"],
-        "image": [SITE + i[0] for i in p["images"]],
-        "brand": {"@type": "Brand", "name": "Audio Custom"},
-        "isAccessoryOrSparePartFor": {"@type": "Product", "name": f"{p['brand']} {p['model']}"},
-        "url": SITE + path,
-    }
-    return head(p["title"], p["description"], path, [product_ld, breadcrumb_ld(crumb_items), faq_ld(p["faq"])]) + NAV + f"""
+    crumb_items = [("Home", "/"), ("Replacement panels", "/#replacement"), (p.get("crumb", p["model"]).replace("-", "&#8209;"), path)]
+    jsonld = [breadcrumb_ld(crumb_items), faq_ld(p["faq"])]
+    # Google flags a Product without offers/review/aggregateRating as an error, so the
+    # Product block is emitted only once a page has a real offer:
+    # "offer": {"price": "249.00", "priceCurrency": "EUR", "availability": "InStock"}
+    if p.get("offer"):
+        o = p["offer"]
+        jsonld.insert(0, {
+            "@context": "https://schema.org", "@type": "Product",
+            "name": name_plain, "description": html.unescape(p["description"]),
+            "image": [SITE + i[0] for i in p["images"]],
+            "brand": {"@type": "Brand", "name": "Audio Custom"},
+            "isAccessoryOrSparePartFor": {"@type": "Product", "name": f"{p['brand']} {p['model']}"},
+            "url": SITE + path,
+            "offers": {"@type": "Offer", "url": SITE + path, "price": o["price"], "priceCurrency": o["priceCurrency"],
+                       "availability": "https://schema.org/" + o["availability"],
+                       "seller": {"@type": "Organization", "name": "Audio Custom"}},
+        })
+    return head(p["title"], p["description"], path, jsonld, og=p.get("og", DEFAULT_OG)) + NAV + f"""
 
 <main>
 <header class="product">
