@@ -11,6 +11,7 @@ The home page (index.html) is edited by hand.
 import html
 import json
 import os
+import re
 
 SITE = "https://audiocustom.pl"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +24,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 PRODUCTS = [
     {
         "slug": "space-echo-re-201-panel",
+        "waitlist": "re201-panel",
         "brand": "Roland",
         "model": "Space Echo RE-201",
         "kind": "replacement faceplate",
@@ -54,6 +56,7 @@ PRODUCTS = [
     },
     {
         "slug": "chorus-echo-re-301-panel",
+        "waitlist": "re301-panel",
         "brand": "Roland",
         "model": "Chorus Echo RE-301",
         "kind": "replacement faceplate",
@@ -86,11 +89,12 @@ PRODUCTS = [
 ]
 
 # Shown in the "Other replacement panels" list on every product page.
+# 4th field: waitlist product id (waitlist/config.js) for the "Join the waitlist" link.
 CATALOGUE = [
-    ("Roland Space Echo RE&#8209;201", "/space-echo-re-201-panel/", "available"),
-    ("Roland Chorus Echo RE&#8209;301", "/chorus-echo-re-301-panel/", "available"),
-    ("Akai MPC2000XL", None, "soon"),
-    ("Roland TR&#8209;909", None, "soon"),
+    ("Roland Space Echo RE&#8209;201", "/space-echo-re-201-panel/", "available", "re201-panel"),
+    ("Roland Chorus Echo RE&#8209;301", "/chorus-echo-re-301-panel/", "available", "re301-panel"),
+    ("Akai MPC2000XL", None, "soon", "mpc2000xl-case"),
+    ("Roland TR&#8209;909", None, "soon", "tr909-case"),
 ]
 
 # ---------------------------------------------------------------- shared parts
@@ -144,7 +148,7 @@ def contact(heading="Have a panel that needs <em>saving?</em>", subject="Project
 
 FOOT = """<footer>
   <div>© Audio Custom · 2013–2026</div>
-  <div>Synthesizer restoration · Custom panels · Made by hand</div>
+  <div>Synthesizer restoration · Custom panels · Made by hand · <a href="/privacy/">Privacy</a></div>
 </footer>
 <script src="/site.js" defer></script>
 </body>
@@ -190,13 +194,15 @@ def product_page(p):
     spec = "\n".join(f"        <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["spec"])
     why = "\n".join(f"      <p>{t}</p>" for t in p["why"])
     rows = []
-    for label, href, st in CATALOGUE:
+    for label, href, st, wl in CATALOGUE:
         if href == path:
             continue
         name = f'<a href="{href}">{label}</a>' if href else label
         pill = ('<span class="card-status">Available</span>' if st == "available"
                 else '<span class="card-status status-soon">Coming soon</span>')
-        rows.append(f'    <div class="rep-row{" soon" if st != "available" else ""}">\n      <h3>{name}</h3>\n      <p>{"Metal replacement faceplate." if st == "available" else "Cloned in metal for units with damaged, worn or missing originals."}</p>\n      {pill}\n    </div>')
+        desc = ("Metal replacement faceplate." if st == "available"
+                else f'Cloned in metal for units with damaged, worn or missing originals. <a class="text-link" href="/waitlist/?product={wl}">Join the waitlist</a>')
+        rows.append(f'    <div class="rep-row{" soon" if st != "available" else ""}">\n      <h3>{name}</h3>\n      <p>{desc}</p>\n      {pill}\n    </div>')
     crumb_items = [("Home", "/"), ("Replacement panels", "/#replacement"), (p["model"].replace("-", "&#8209;"), path)]
     product_ld = {
         "@context": "https://schema.org", "@type": "Product",
@@ -224,9 +230,10 @@ def product_page(p):
     </dl>
     <p class="price-line">Price on request<small>Send us your unit's details and we'll quote the panel and shipping to your country.</small></p>
     <div class="cta-row">
-      <a href="#contact" class="btn btn-primary">Ask about this panel <span class="arrow">→</span></a>
-      <a href="/#gallery" class="btn btn-ghost">See our work</a>
+      <a href="/waitlist/?product={p['waitlist']}" class="btn btn-primary">Join the waitlist <span class="arrow">→</span></a>
+      <a href="#contact" class="btn btn-ghost">Ask about this panel</a>
     </div>
+    <p class="cta-note">Join the waitlist and we'll email you when the price and lead time are known.</p>
   </div>
 </header>
 
@@ -408,9 +415,165 @@ def parts_page():
 
 """ + contact(heading="Missing a <em>part?</em>", subject="Replacement part inquiry", hint="Tell us the instrument and the part, and add photos with measurements if you have them.") + FOOT
 
+# ---------------------------------------------------------------- waitlist page
+# Products, the Supabase URL and the anon key live in waitlist/config.js;
+# the cards and checkboxes are rendered from it by waitlist/waitlist.js.
+def waitlist_page():
+    path = "/waitlist/"
+    items = [("Home", "/"), ("Waitlist", path)]
+    desc = "Join the Audio Custom waitlist for replacement panels and enclosure clones: Roland Space Echo RE-201, Chorus Echo RE-301, Akai MPC2000XL, MPC2000 and Roland TR-909."
+    faq = [
+        ("Does joining commit me to buy?", "No. It only tells us what you need. When the price and lead time are known we email you, and you decide then."),
+        ("When will I hear from you?", "When the price and lead time for the products you picked are known. We don't send newsletters."),
+        ("Can I ask for something that isn't on the list?", "Yes. Use the \"Something else?\" field and tell us the model and the part. Requests like these decide what we make next."),
+        ("What happens to my details?", 'We use them only to contact you about the products you picked. Ask us any time and we delete them. See the <a href="/privacy/#waitlist">privacy policy</a>.'),
+    ]
+    return head("Waitlist: Replacement Panels &amp; Enclosure Clones | Audio Custom", desc, path, [breadcrumb_ld(items), faq_ld([(q, html.unescape(re.sub("<[^>]+>", "", a))) for q, a in faq])]) + NAV + f"""
+
+<main>
+<header class="page-hero">
+  {crumbs(items)}
+  <h1>Join the <em>waitlist.</em></h1>
+  <p class="lead">New panels and enclosures for instruments whose originals are worn out, cracked or missing. Tell us what you need and we'll email you as soon as the price and lead time are known.</p>
+  <div class="cta-row">
+    <a href="#join" class="btn btn-primary">Join the waitlist <span class="arrow">→</span></a>
+    <a href="#products" class="btn btn-ghost">See the products</a>
+  </div>
+</header>
+
+<section class="wl-products" id="products">
+  <div class="section-label">— On the bench</div>
+  <h2>What we're <em>working on.</em></h2>
+  <div class="wl-cards" id="wl-cards"></div>
+  <noscript><p class="note-line">Space Echo RE-201 and Chorus Echo RE-301 replacement panels, Akai MPC2000XL, MPC2000 and Roland TR-909 enclosure clones. Turn on JavaScript to join, or email us at custom@audiocustom.pl.</p></noscript>
+</section>
+
+<section class="wl-join" id="join">
+  <div class="split">
+    <div>
+      <div class="section-label">— Sign up</div>
+      <h2>Tell us what you <em>need.</em></h2>
+      <p class="intro">One short form. No payment, no commitment: we email you when the price and lead time are known, and you decide then.</p>
+    </div>
+    <div>
+      <form id="waitlist-form" class="wl-form" novalidate>
+        <div class="wl-field" data-field="name">
+          <label for="wl-name">Name <span aria-hidden="true">*</span></label>
+          <input id="wl-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="wl-name-err" />
+          <p class="wl-err" id="wl-name-err" data-error-for="name"></p>
+        </div>
+        <div class="wl-field" data-field="email">
+          <label for="wl-email">Email <span aria-hidden="true">*</span></label>
+          <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="wl-email-err" />
+          <p class="wl-err" id="wl-email-err" data-error-for="email"></p>
+        </div>
+        <fieldset class="wl-field" data-field="products" aria-describedby="wl-products-err">
+          <legend>Products you're interested in</legend>
+          <div id="wl-products" class="wl-checks"></div>
+          <p class="wl-err" id="wl-products-err" data-error-for="products"></p>
+        </fieldset>
+        <div class="wl-field" data-field="other_request">
+          <label for="wl-other">Something else? Tell us what you need</label>
+          <textarea id="wl-other" name="other_request" rows="3" maxlength="1000" aria-describedby="wl-other-hint wl-other-err"></textarea>
+          <p class="wl-hint" id="wl-other-hint">Pick at least one product above, or describe what you need here.</p>
+          <p class="wl-err" id="wl-other-err" data-error-for="other_request"></p>
+        </div>
+        <div class="wl-row">
+          <div class="wl-field" data-field="country">
+            <label for="wl-country">Country <span aria-hidden="true">*</span></label>
+            <select id="wl-country" name="country" autocomplete="country-name" required aria-describedby="wl-country-err">
+              <option value="">Choose…</option>
+            </select>
+            <p class="wl-err" id="wl-country-err" data-error-for="country"></p>
+          </div>
+          <div class="wl-field wl-qty" data-field="quantity">
+            <label for="wl-quantity">Quantity</label>
+            <input id="wl-quantity" name="quantity" type="number" min="1" max="100" step="1" value="1" inputmode="numeric" aria-describedby="wl-quantity-err" />
+            <p class="wl-err" id="wl-quantity-err" data-error-for="quantity"></p>
+          </div>
+        </div>
+        <div class="wl-field" data-field="notes">
+          <label for="wl-notes">Notes <span class="wl-opt">(optional)</span></label>
+          <textarea id="wl-notes" name="notes" rows="3" maxlength="2000" placeholder="Serial number, condition of your unit, anything we should know" aria-describedby="wl-notes-err"></textarea>
+          <p class="wl-err" id="wl-notes-err" data-error-for="notes"></p>
+        </div>
+        <div class="wl-hp" aria-hidden="true">
+          <label for="wl-website">Website</label>
+          <input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="wl-field" data-field="consent">
+          <label class="wl-check wl-consent">
+            <input type="checkbox" name="consent" required aria-describedby="wl-consent-err" />
+            <span>I agree to be contacted by email about availability and pricing of the selected products. <a href="/privacy/#waitlist" class="text-link">Privacy policy</a> <span aria-hidden="true">*</span></span>
+          </label>
+          <p class="wl-err" id="wl-consent-err" data-error-for="consent"></p>
+        </div>
+        <p class="wl-status" id="wl-status" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">Join the waitlist</button>
+      </form>
+      <div class="wl-done" id="wl-done" tabindex="-1" role="status" hidden>
+        <div class="section-label">— You're on the list</div>
+        <p class="wl-done-msg">Thanks — we'll email you when price and lead time are known.</p>
+        <a href="/" class="text-link">Back to the home page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="section-label">— FAQ</div>
+  <h2>About the <em>waitlist.</em></h2>
+  <div class="faq-list">
+{faq_html(faq)}
+  </div>
+</section>
+</main>
+
+""" + contact(heading="Rather just <em>write to us?</em>", subject="Waitlist question", hint="Tell us the instrument and what you need.") + '<script src="/waitlist/config.js" defer></script>\n<script src="/waitlist/waitlist.js" defer></script>\n' + FOOT
+
+# ---------------------------------------------------------------- privacy page
+def privacy_page():
+    path = "/privacy/"
+    items = [("Home", "/"), ("Privacy", path)]
+    desc = "How Audio Custom handles personal data: email enquiries and the waitlist."
+    return head("Privacy Policy | Audio Custom", desc, path, [breadcrumb_ld(items)]) + NAV + f"""
+
+<main>
+<header class="page-hero">
+  {crumbs(items)}
+  <h1>Privacy <em>policy.</em></h1>
+  <p class="lead">What we collect, why, and how to have it deleted. Last updated 14 December 2026.</p>
+</header>
+
+<section class="legal">
+  <div class="prose">
+    <h2>Who we are</h2>
+    <p>Audio Custom is a synthesizer panel workshop in Poland. For anything about your data, write to <a class="text-link" href="mailto:custom@audiocustom.pl">custom@audiocustom.pl</a>.</p>
+
+    <h2>Email enquiries</h2>
+    <p>When you email us, we use your address and what you send only to answer you and to carry out your order. We keep the correspondence as long as it's needed for that and for our legal and accounting obligations.</p>
+
+    <h2 id="waitlist">Waitlist</h2>
+    <p>When you join the <a class="text-link" href="/waitlist/">waitlist</a>, we store your name, email address, country, the products you picked, the quantity and anything you write in the form, together with the time of your consent and the page you came from. We use them for one purpose: to email you about the availability and pricing of the products you selected. The legal basis is your consent.</p>
+    <p>The data is stored by Supabase (database hosting), which processes it on our behalf. We don't sell it or share it with anyone else, and we don't use it for newsletters.</p>
+    <p>You can withdraw your consent at any time. Email us and we'll delete your sign-up. Otherwise we delete it once the products you asked about are available and we've contacted you, or after two years at the latest.</p>
+
+    <h2>This website</h2>
+    <p>The site sets no cookies and uses no analytics. Fonts are loaded from Google Fonts, so your browser connects to Google's servers when you open a page. Our server keeps standard access logs (IP address, time, page) for security for a short period.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask for access to your data, a copy, a correction or its deletion, and you can object to or restrict its use. You also have the right to complain to a data protection authority; in Poland that's the President of the Personal Data Protection Office (UODO).</p>
+  </div>
+</section>
+</main>
+
+""" + contact(heading="Questions about your <em>data?</em>", subject="Privacy request", hint="Tell us what you'd like us to do with your data.") + FOOT
+
 
 if __name__ == "__main__":
     for p in PRODUCTS:
         write(f"/{p['slug']}/", product_page(p))
     write("/makers/", makers_page())
     write("/parts/", parts_page())
+    write("/waitlist/", waitlist_page())
+    write("/privacy/", privacy_page())

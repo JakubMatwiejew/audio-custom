@@ -921,3 +921,98 @@ figcaption {
 .why, .case-study, .partner-sec { border-top: 1px solid var(--line); }
 .case-study { background: var(--bg-warm); }
 @media (max-width: 900px) { .card-grid.cols-3-even { grid-template-columns: 1fr; } }
+
+/* === WAITLIST === */
+footer a { border-bottom: 1px solid currentColor; }
+footer a:hover { color: var(--accent); }
+.rep-row p .text-link { white-space: nowrap; }
+.cta-note { margin-top: 18px; font-size: 13px; color: var(--ink-mute); max-width: 440px; }
+.card-status.status-planned { background: transparent; border-color: var(--ink-mute); color: var(--ink-soft); }
+.wl-products, .wl-join { border-top: 1px solid var(--line); }
+.wl-join { background: var(--bg-warm); }
+.wl-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--line);
+}
+.wl-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 30px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.wl-card .card-status { align-self: flex-start; margin-bottom: 20px; }
+.wl-card h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: -0.015em; line-height: 1.15; margin-bottom: 12px; }
+.wl-card h3 a:hover { color: var(--accent); }
+.wl-card p { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 24px; }
+.wl-card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+.wl-more { color: var(--ink-mute); border-bottom: 1px solid var(--line); }
+.wl-more:hover { color: var(--ink); border-color: var(--ink); }
+
+.wl-form { display: grid; gap: 22px; max-width: 620px; }
+.wl-form[hidden], .wl-done[hidden], .wl-status[hidden] { display: none; }
+.wl-field { border: 0; min-width: 0; }
+.wl-field > label, .wl-field > legend {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  padding: 0;
+}
+.wl-opt { text-transform: none; letter-spacing: 0; color: var(--ink-mute); }
+.wl-form input[type="text"], .wl-form input[type="email"], .wl-form input[type="number"],
+.wl-form select, .wl-form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 13px 14px;
+  transition: border-color 0.2s;
+}
+.wl-form textarea { resize: vertical; min-height: 84px; }
+.wl-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+.wl-form input:focus, .wl-form select:focus, .wl-form textarea:focus { outline: none; border-color: var(--ink); }
+.wl-form input:focus-visible, .wl-form select:focus-visible, .wl-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.wl-field.has-error input, .wl-field.has-error select, .wl-field.has-error textarea { border-color: var(--accent-dark); }
+.wl-checks { display: grid; gap: 8px; }
+.wl-check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font-size: 15px; line-height: 1.45; }
+.wl-checks .wl-check { padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); transition: border-color 0.2s; }
+.wl-checks .wl-check:has(input:checked) { border-color: var(--ink); }
+.wl-field.has-error .wl-checks .wl-check { border-color: var(--accent-dark); }
+.wl-check input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+.wl-check strong { font-weight: 500; }
+.wl-check .card-status { margin: 0 0 0 6px; padding: 2px 8px; font-size: 9px; vertical-align: 2px; }
+.wl-field > label.wl-consent { display: flex; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink-soft); margin: 0; }
+.wl-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 16px; }
+.wl-hint { font-size: 13px; color: var(--ink-mute); margin-top: 6px; }
+.wl-err { font-size: 13px; color: var(--accent-dark); margin-top: 6px; }
+.wl-err:empty { display: none; }
+.wl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.wl-status { padding: 14px 16px; border-radius: 4px; font-size: 15px; line-height: 1.5; }
+.wl-status.error { background: #fbe9df; color: #8a3200; border: 1px solid #f1c3a6; }
+.wl-form button[type="submit"] { justify-self: start; cursor: pointer; font-family: inherit; }
+.wl-form button[disabled] { opacity: 0.6; cursor: progress; transform: none; }
+.wl-done { padding: 40px 0; outline: none; }
+.wl-done-msg { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); line-height: 1.2; letter-spacing: -0.015em; margin-bottom: 24px; max-width: 520px; }
+
+.legal { border-top: 1px solid var(--line); }
+.legal .prose { max-width: 720px; }
+.legal h2 { font-size: clamp(26px, 3vw, 34px); margin: 48px 0 16px; scroll-margin-top: 110px; }
+.legal h2:first-child { margin-top: 0; }
+.legal .prose a { color: var(--ink); }
+.wl-join, .wl-products { scroll-margin-top: 40px; }
+
+@media (max-width: 900px) {
+  .wl-card { padding: 24px 20px 26px; }
+}
+@media (max-width: 560px) {
+  .wl-row { grid-template-columns: 1fr; }
+  .wl-form button[type="submit"] { justify-self: stretch; justify-content: center; }
+}

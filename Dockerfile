@@ -7,4 +7,6 @@ COPY space-echo-re-201-panel /usr/share/nginx/html/space-echo-re-201-panel
 COPY chorus-echo-re-301-panel /usr/share/nginx/html/chorus-echo-re-301-panel
 COPY makers /usr/share/nginx/html/makers
 COPY parts /usr/share/nginx/html/parts
+COPY waitlist /usr/share/nginx/html/waitlist
+COPY privacy /usr/share/nginx/html/privacy
 EXPOSE 80

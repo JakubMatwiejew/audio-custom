@@ -5,3 +5,5 @@ CNAME
 *.md
 tools
 _nav.html
+supabase
+docs
