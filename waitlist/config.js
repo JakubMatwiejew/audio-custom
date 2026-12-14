@@ -35,7 +35,7 @@ window.AC_WAITLIST = {
       name: "Akai MPC2000XL enclosure clone",
       note: "A new enclosure for units with a cracked, worn or missing original.",
       status: "in-progress",
-      url: null,
+      url: "/mpc2000xl-enclosure/",
     },
     {
       id: "mpc2000-case",

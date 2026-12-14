@@ -86,6 +86,82 @@ PRODUCTS = [
             ("Do you ship worldwide?", "Yes. About 99% of our work goes abroad. Panels are packed for long-distance transit."),
         ],
     },
+    {
+        # In progress. Everything below comes from the owner's CAD drawings (2026-12).
+        # Not known yet, so shown as "to be confirmed": material grade and thickness,
+        # finish, legends/graphics, fitting, price, lead time.
+        "slug": "mpc2000xl-enclosure",
+        "waitlist": "mpc2000xl-case",
+        "brand": "Akai",
+        "model": "MPC2000XL",
+        "kind": "enclosure clone",
+        "status": "in-progress",
+        "part_word": "enclosure",
+        "title": "Akai MPC2000XL Enclosure Clone (In Progress) | Audio Custom",
+        "description": "A sheet-metal clone of the Akai MPC2000XL top enclosure, in progress. See the technical drawings and key dimensions, and join the waitlist.",
+        "h1": "MPC2000XL <em>enclosure clone.</em>",
+        "lead": "A new sheet-metal top enclosure for the Akai MPC2000XL, for units with a cracked, worn or missing original. We're working on it now: the drawings below come from our own CAD model.",
+        "gallery_contain": True,
+        "images": [
+            ("/mpc2000xl-drawing-dimensions.png", "Technical drawing of the Akai MPC2000XL enclosure clone: top view with cut-out dimensions, side profile and rear view", 1631, 1299),
+            ("/mpc2000xl-drawing-flat-pattern.png", "Flat pattern of the Akai MPC2000XL enclosure clone, 587.48 by 330.82 mm, before bending", 1882, 1122),
+        ],
+        "spec": [
+            ("Fits", "Akai MPC2000XL"),
+            ("Part", "Top enclosure with folded side walls, from one sheet"),
+            ("Status", "In progress: CAD model and drawings done"),
+            ("Material", "Sheet metal; grade and thickness to be confirmed"),
+            ("Finish", "To be confirmed"),
+            ("Graphics", "To be confirmed"),
+            ("Fitting", "To be confirmed"),
+            ("Shipping", "Worldwide from Poland"),
+        ],
+        "price": ("Price to be confirmed", "It depends on details we're still confirming, such as the material thickness and finish."),
+        "why_heading": ("— What it is", "A new top for <em>the MPC2000XL.</em>"),
+        "why": [
+            "This is a clone of the MPC2000XL top enclosure: the top panel with its folded side walls, cut and bent from a single sheet of metal. The openings follow the original layout, from the display window and the 16 pads to the data wheel, knobs, buttons, slider and LEDs.",
+            "It's for units whose original top is cracked, badly worn or missing. The project is in progress: we have a CAD model and the drawings below, and dimensions may still change before the first pieces are made.",
+        ],
+        "drawings_h2": "From our <em>CAD model.</em>",
+        "drawings_intro": "These are the working drawings of our own model, shown as they are. The enclosure is in progress, so treat the numbers as current, not final. All dimensions in millimetres.",
+        "drawings": [
+            ("/mpc2000xl-drawing-dimensions.png", "Technical drawing of the Akai MPC2000XL enclosure clone: top view with cut-out dimensions, side profile and rear view", 1631, 1299, "Top view, side profile and rear view"),
+            ("/mpc2000xl-drawing-flat-pattern.png", "Flat pattern of the Akai MPC2000XL enclosure clone, 587.48 by 330.82 mm, before bending", 1882, 1122, "Flat pattern · 587.48 × 330.82 mm"),
+        ],
+        "dims_intro": "The main dimensions as drawn on our model, in millimetres. In progress: they may still change.",
+        "dims": [
+            ("Top panel openings", [
+                ("Pads", "16 openings, 32.6 × 32.6 (4 × 4 grid)"),
+                ("Data wheel", "Ø53"),
+                ("Knobs", "2 × Ø20"),
+                ("Small buttons", "11.6 × 5.6"),
+                ("Buttons", "14.55 × 7.5"),
+                ("Large buttons", "17.5 × 13.5"),
+                ("Window", "34.6 × 25.6"),
+                ("Slider slot", "3 × 56"),
+                ("LED holes", "Ø2"),
+            ]),
+            ("Enclosure", [
+                ("Depth", "280"),
+                ("Side profile", "91.86 and 8 at the display end, 20.2 chamfer"),
+                ("Folded edges", "4"),
+                ("Front flange", "17.5 and 10"),
+                ("Mounting holes", "Ø5.2"),
+                ("Flat pattern", "587.48 × 330.82"),
+            ]),
+        ],
+        "process": ("— Where it stands", "From drawing to <em>your desk.</em>", [
+            ("Join the waitlist", "Pick the MPC2000XL enclosure and leave your email. It takes a minute and commits you to nothing."),
+            ("Price &amp; lead time", "When the price and lead time are known, we email everyone on the list."),
+            ("Shipped to you", "Packed for long-distance transit and shipped worldwide from Poland."),
+        ]),
+        "faq": [
+            ("Is it ready to order?", "Not yet. It's in progress: the CAD model and drawings are done, and the material thickness, finish, price and lead time are still to be confirmed. Join the waitlist and we'll email you when they are."),
+            ("Will it fit the original MPC2000?", "No, it's drawn for the MPC2000XL. An enclosure clone for the original MPC2000 is planned: you can join the waitlist for it separately."),
+            ("Do you ship worldwide?", "Yes. About 99% of our work goes abroad. Parts are packed for long-distance transit."),
+        ],
+        "contact_hint": "Tell us about your unit and what's wrong with the original enclosure. A photo helps.",
+    },
 ]
 
 # Shown in the "Other replacement panels" list on every product page.
@@ -93,7 +169,7 @@ PRODUCTS = [
 CATALOGUE = [
     ("Roland Space Echo RE&#8209;201", "/space-echo-re-201-panel/", "available", "re201-panel"),
     ("Roland Chorus Echo RE&#8209;301", "/chorus-echo-re-301-panel/", "available", "re301-panel"),
-    ("Akai MPC2000XL", None, "soon", "mpc2000xl-case"),
+    ("Akai MPC2000XL", "/mpc2000xl-enclosure/", "soon", "mpc2000xl-case"),
     ("Roland TR&#8209;909", None, "soon", "tr909-case"),
 ]
 
@@ -180,12 +256,65 @@ def write(path, content):
     print("wrote", full)
 
 # ---------------------------------------------------------------- product page
+PROCESS_DEFAULT = (
+    "— How to order", "Three steps to a <em>new face.</em>", [
+        ("Send photos", "Your current panel and the label on the back of the unit, so we can confirm the fit."),
+        ("Price &amp; lead time", "We reply with the price of the panel, shipping to your country and when it can leave the workshop."),
+        ("Shipped to you", "Packed for long-distance transit and shipped worldwide from Poland."),
+    ])
+STATUS_PILL = {
+    "available": '<span class="card-status">Available</span>',
+    "soon": '<span class="card-status status-soon">Coming soon</span>',
+    "in-progress": '<span class="card-status status-soon">In progress</span>',
+}
+
+def drawings_html(p):
+    """Optional "Drawings" and "Key dimensions" sections (p["drawings"], p["dims"])."""
+    if not p.get("drawings"):
+        return ""
+    figs = "\n".join(
+        f'    <figure>\n      <a href="{s}" target="_blank" rel="noopener" aria-label="{html.escape(a)}: open full size">'
+        f'<img src="{s}" alt="{html.escape(a)}" width="{w}" height="{h}" loading="lazy" /></a>\n'
+        f'      <figcaption>{c} · <a class="text-link" href="{s}" target="_blank" rel="noopener">Open full size</a></figcaption>\n    </figure>'
+        for s, a, w, h, c in p["drawings"])
+    groups = []
+    for title, rows in p.get("dims", []):
+        items = "\n".join(f"        <div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
+        groups.append(f'    <div>\n      <h3>{title}</h3>\n      <dl class="spec">\n{items}\n      </dl>\n    </div>')
+    dims = ""
+    if groups:
+        dims = f"""
+<section class="dims">
+  <div class="section-label">— Key dimensions</div>
+  <h2>Read from <em>the drawings.</em></h2>
+  <p class="section-intro">{p.get('dims_intro', '')}</p>
+  <div class="dims-grid">
+{chr(10).join(groups)}
+  </div>
+</section>
+"""
+    return f"""
+<section class="drawings">
+  <div class="section-label">— Drawings</div>
+  <h2>{p.get('drawings_h2', 'Technical <em>drawings.</em>')}</h2>
+  <p class="section-intro">{p.get('drawings_intro', '')}</p>
+  <div class="drawing-list">
+{figs}
+  </div>
+</section>
+""" + dims
+
 def product_page(p):
     path = f"/{p['slug']}/"
     name_plain = f"{p['brand']} {p['model']} {p['kind']}"
-    status = ('<span class="card-status">Available</span>' if p["status"] == "available"
-              else '<span class="card-status status-soon">Coming soon</span>')
+    status = STATUS_PILL[p["status"]]
+    part = p.get("part_word", "panel")
+    price, price_note = p.get("price", ("Price on request", "Send us your unit's details and we'll quote the panel and shipping to your country."))
+    why_label, why_h2 = p.get("why_heading", ("— Why replace", "When restoration is <em>not enough.</em>"))
+    proc_label, proc_h2, proc_steps = p.get("process", PROCESS_DEFAULT)
+    proc_cards = "\n".join(f'    <div class="card"><div class="card-num">{i + 1:02d}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(proc_steps))
     main_src, main_alt, w, h = p["images"][0]
+    gallery_cls = "product-gallery" + (" pg-contain" if p.get("gallery_contain") else "")
     thumbs = ""
     if len(p["images"]) > 1:
         thumbs = '<div class="pg-thumbs">' + "".join(
@@ -216,7 +345,7 @@ def product_page(p):
 
 <main>
 <header class="product">
-  <div class="product-gallery">
+  <div class="{gallery_cls}">
     <div class="pg-main"><img src="{main_src}" alt="{html.escape(main_alt)}" width="{w}" height="{h}" fetchpriority="high" /></div>
     {thumbs}
   </div>
@@ -228,10 +357,10 @@ def product_page(p):
     <dl class="spec">
 {spec}
     </dl>
-    <p class="price-line">Price on request<small>Send us your unit's details and we'll quote the panel and shipping to your country.</small></p>
+    <p class="price-line">{price}<small>{price_note}</small></p>
     <div class="cta-row">
       <a href="/waitlist/?product={p['waitlist']}" class="btn btn-primary">Join the waitlist <span class="arrow">→</span></a>
-      <a href="#contact" class="btn btn-ghost">Ask about this panel</a>
+      <a href="#contact" class="btn btn-ghost">Ask about this {part}</a>
     </div>
     <p class="cta-note">Join the waitlist and we'll email you when the price and lead time are known.</p>
   </div>
@@ -240,22 +369,20 @@ def product_page(p):
 <section class="why">
   <div class="split">
     <div>
-      <div class="section-label">— Why replace</div>
-      <h2>When restoration is <em>not enough.</em></h2>
+      <div class="section-label">{why_label}</div>
+      <h2>{why_h2}</h2>
     </div>
     <div class="prose">
 {why}
     </div>
   </div>
 </section>
-
+{drawings_html(p)}
 <section class="process">
-  <div class="section-label">— How to order</div>
-  <h2>Three steps to a <em>new face.</em></h2>
+  <div class="section-label">{proc_label}</div>
+  <h2>{proc_h2}</h2>
   <div class="card-grid cols-3-even">
-    <div class="card"><div class="card-num">01</div><h3>Send photos</h3><p>Your current panel and the label on the back of the unit, so we can confirm the fit.</p></div>
-    <div class="card"><div class="card-num">02</div><h3>Price &amp; lead time</h3><p>We reply with the price of the panel, shipping to your country and when it can leave the workshop.</p></div>
-    <div class="card"><div class="card-num">03</div><h3>Shipped to you</h3><p>Packed for long-distance transit and shipped worldwide from Poland.</p></div>
+{proc_cards}
   </div>
 </section>
 
@@ -275,7 +402,7 @@ def product_page(p):
 </section>
 </main>
 
-""" + contact(heading=f"Ask about the <em>{p['model'].replace('-', '&#8209;')}</em> panel.", subject=f"{p['model']} panel inquiry", hint="Add a photo of your current panel and the details from the back of the unit.") + FOOT
+""" + contact(heading=f"Ask about the <em>{p['model'].replace('-', '&#8209;')}</em> {part}.", subject=f"{p['model']} {part} inquiry", hint=p.get("contact_hint", "Add a photo of your current panel and the details from the back of the unit.")) + FOOT
 
 # ---------------------------------------------------------------- makers page
 def makers_page():

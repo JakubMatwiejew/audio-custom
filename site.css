@@ -922,6 +922,28 @@ figcaption {
 .case-study { background: var(--bg-warm); }
 @media (max-width: 900px) { .card-grid.cols-3-even { grid-template-columns: 1fr; } }
 
+/* === DRAWINGS (product pages with technical drawings) === */
+.pg-contain .pg-main { background: #fff; border: 1px solid var(--line); }
+.pg-contain .pg-main img, .pg-contain .pg-thumbs img { object-fit: contain; background: #fff; }
+.pg-contain .pg-thumbs button { background: #fff; border-color: var(--line); }
+.pg-contain .pg-thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+.drawings, .dims { border-top: 1px solid var(--line); }
+.dims { background: var(--bg-warm); }
+.section-intro { max-width: 680px; font-size: 17px; line-height: 1.7; color: var(--ink-soft); margin: -24px 0 48px; }
+.drawing-list { display: grid; gap: 48px; }
+.drawing-list figure { margin: 0; }
+.drawing-list figure > a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 16px; cursor: zoom-in; }
+.drawing-list figure > a:hover { border-color: var(--accent); }
+.drawing-list img { width: 100%; height: auto; }
+.drawing-list figcaption a { color: var(--ink); }
+.dims-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+.dims-grid h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; letter-spacing: -0.015em; margin-bottom: 8px; }
+.dims-grid .spec { margin: 16px 0 0; }
+@media (max-width: 900px) {
+  .dims-grid { grid-template-columns: 1fr; gap: 40px; }
+  .drawing-list figure > a { padding: 8px; }
+}
+
 /* === WAITLIST === */
 footer a { border-bottom: 1px solid currentColor; }
 footer a:hover { color: var(--accent); }
