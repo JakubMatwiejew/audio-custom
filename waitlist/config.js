@@ -8,12 +8,12 @@
 //   status  "in-progress" | "planned" | "available"
 //   url     product page, or null if there is none yet
 //
-// The Supabase URL and anon key are public by design: the anon role can only
+// The Supabase URL and publishable (anon) key are public by design: the anon role can only
 // insert into waitlist_signups (row level security), never read.
 
 window.AC_WAITLIST = {
   supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseAnonKey: "sb_publishable_HENTek9QNrmmnxrY8cttIg_HHSbMeFr",
 
   products: [
     {
