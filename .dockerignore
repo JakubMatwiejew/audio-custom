@@ -1,9 +1,12 @@
 .git
+.work
 Dockerfile
 .dockerignore
 CNAME
 *.md
+*.py
 tools
 _nav.html
+_config.yml
 supabase
 docs
