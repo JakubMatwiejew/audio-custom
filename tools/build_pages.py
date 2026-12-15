@@ -31,6 +31,7 @@ PRODUCTS = [
         "status": "available",
         "title": "Roland Space Echo RE-201 Replacement Panel | Audio Custom",
         "description": "New metal replacement faceplate for the Roland Space Echo RE-201 tape echo, with the original layout and legends. Made in Poland, shipped worldwide.",
+        "og": ("/og-space-echo-re-201-panel.jpg", 1200, 630, "New metal replacement faceplate for the Roland Space Echo RE-201 by Audio Custom"),
         "h1": "Space Echo RE&#8209;201 <em>replacement faceplate.</em>",
         "lead": "A new metal front panel for the Roland RE-201, made for units whose original panel is scratched, faded or corroded beyond saving.",
         "images": [
@@ -63,6 +64,7 @@ PRODUCTS = [
         "status": "available",
         "title": "Roland Chorus Echo RE-301 Replacement Panel | Audio Custom",
         "description": "New metal replacement faceplate for the Roland Chorus Echo RE-301, with the original layout, legends and green sections. Made in Poland, shipped worldwide.",
+        "og": ("/og-chorus-echo-re-301-panel.jpg", 1200, 630, "New metal replacement faceplate for the Roland Chorus Echo RE-301 by Audio Custom"),
         "h1": "Chorus Echo RE&#8209;301 <em>replacement faceplate.</em>",
         "lead": "A new metal front panel for the Roland RE-301, with its black, green and brushed sections, for units whose original panel can't be restored.",
         "images": [
@@ -183,6 +185,16 @@ def head(title, description, path, jsonld, og=DEFAULT_OG):
     url = SITE + path
     og_src, og_w, og_h, og_alt = og
     desc = html.escape(description)
+    # Every page is part of the site and published by the business defined on the home page.
+    jsonld = [{
+        "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage",
+        "url": url, "name": html.unescape(title), "description": description,
+        "inLanguage": "en",
+        "isPartOf": {"@id": SITE + "/#website"},
+        "publisher": {"@id": SITE + "/#business"},
+        "primaryImageOfPage": SITE + og_src,
+        **({"breadcrumb": {"@id": url + "#breadcrumb"}} if any(j.get("@type") == "BreadcrumbList" for j in jsonld) else {}),
+    }] + jsonld
     blocks = "\n".join('<script type="application/ld+json">\n' + json.dumps(j, ensure_ascii=False, indent=2) + "\n</script>" for j in jsonld)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -253,7 +265,9 @@ def crumbs(items):
     return "<div class=\"crumbs\" role=\"navigation\" aria-label=\"Breadcrumb\">" + "<span>/</span>".join(out) + "</div>"
 
 def breadcrumb_ld(items):
-    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    # Levels without a real page of their own (e.g. "/#replacement") are left out.
+    items = [(n, h) for n, h in items if "#" not in h]
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "@id": SITE + items[-1][1] + "#breadcrumb", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": html.unescape(n).replace("‑", "-"), "item": SITE + h} for i, (n, h) in enumerate(items)]}
 
 def faq_ld(faq):

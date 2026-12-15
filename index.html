@@ -43,7 +43,7 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["Organization", "LocalBusiness"],
   "@id": "https://audiocustom.pl/#business",
   "name": "Audio Custom",
   "alternateName": "Audio Custom — Synthesizer Restoration",
@@ -135,6 +135,31 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://audiocustom.pl/#website",
+  "url": "https://audiocustom.pl/",
+  "name": "Audio Custom",
+  "inLanguage": "en",
+  "publisher": { "@id": "https://audiocustom.pl/#business" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://audiocustom.pl/#webpage",
+  "url": "https://audiocustom.pl/",
+  "name": "Synth Panel Restoration & Replacement Panels | Audio Custom",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://audiocustom.pl/#website" },
+  "about": { "@id": "https://audiocustom.pl/#business" },
+  "publisher": { "@id": "https://audiocustom.pl/#business" },
+  "primaryImageOfPage": "https://audiocustom.pl/og-image.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -182,7 +207,7 @@
       "name": "Can you make panels or enclosures for my own instrument?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, from a single prototype to a production run of a few hundred pieces. A sketch with dimensions is enough. We handle cutting, bending, standoffs, powder coating and printing. Tell us the quantity you have in mind. More for makers"
+        "text": "Yes, from a single prototype to a production run of a few hundred pieces. A sketch with dimensions is enough. We handle cutting, bending, standoffs, powder coating and printing. Tell us the quantity you have in mind."
       }
     },
     {
@@ -190,7 +215,7 @@
       "name": "Can you reproduce a part I no longer have?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Often yes. We need something to measure: a matching part from another unit, or clear photos with dimensions. How part reproduction works"
+        "text": "Often yes. We need something to measure: a matching part from another unit, or clear photos with dimensions."
       }
     }
   ]
