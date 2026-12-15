@@ -291,6 +291,7 @@ PROCESS_DEFAULT = (
         ("Price &amp; lead time", "We reply with the price of the panel, shipping to your country and when it can leave the workshop."),
         ("Shipped to you", "Packed for long-distance transit and shipped worldwide from Poland."),
     ])
+PRICE_DEFAULT = ("Price on request", "Send us your unit's details and we'll quote the panel and shipping to your country.")
 STATUS_PILL = {
     "available": '<span class="card-status">Available</span>',
     "soon": '<span class="card-status status-soon">Coming soon</span>',
@@ -338,7 +339,7 @@ def product_page(p):
     name_plain = f"{p['brand']} {p['model']} {p['kind']}"
     status = STATUS_PILL[p["status"]]
     part = p.get("part_word", "panel")
-    price, price_note = p.get("price", ("Price on request", "Send us your unit's details and we'll quote the panel and shipping to your country."))
+    price, price_note = p.get("price", PRICE_DEFAULT)
     why_label, why_h2 = p.get("why_heading", ("— Why replace", "When restoration is <em>not enough.</em>"))
     proc_label, proc_h2, proc_steps = p.get("process", PROCESS_DEFAULT)
     proc_cards = "\n".join(f'    <div class="card"><div class="card-num">{i + 1:02d}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(proc_steps))
@@ -443,6 +444,7 @@ def product_page(p):
 """ + contact(heading=f"Ask about the <em>{p['model'].replace('-', '&#8209;')}</em> {part}.", subject=f"{p['model']} {part} inquiry", hint=p.get("contact_hint", "Add a photo of your current panel and the details from the back of the unit.")) + FOOT
 
 # ---------------------------------------------------------------- makers page
+MAKERS_DESC = "Custom synth front panels, module panels and sheet-metal enclosures for makers: cutting, bending, pressed-in standoffs, powder coating and printing. Prototype to series."
 def makers_page():
     path = "/makers/"
     faq = [
@@ -453,7 +455,7 @@ def makers_page():
         ("Do you ship outside the EU?", "Yes. Most of our work goes abroad. Shipping and any import costs are agreed for each order."),
     ]
     items = [("Home", "/"), ("For makers", path)]
-    desc = "Custom synth front panels, module panels and sheet-metal enclosures for makers: cutting, bending, pressed-in standoffs, powder coating and printing. Prototype to series."
+    desc = MAKERS_DESC
     return head("Custom Synth Panels &amp; Enclosures for Makers | Audio Custom", desc, path, [breadcrumb_ld(items), faq_ld(faq)]) + NAV + f"""
 
 <main>
@@ -519,6 +521,7 @@ def makers_page():
 """ + contact(heading="Send us your <em>sketch.</em>", subject="Panels / enclosures for my instrument", hint="Add a sketch with dimensions, the quantity and the finish you have in mind.") + FOOT
 
 # ---------------------------------------------------------------- parts page
+PARTS_DESC = "Discontinued knobs, data wheels, LCD housings and other parts for vintage synths and samplers, reverse engineered and reproduced with 3D printing."
 def parts_page():
     path = "/parts/"
     faq = [
@@ -527,7 +530,7 @@ def parts_page():
         ("Do you make one piece or a set?", "Both. One missing knob or a full set for an instrument."),
     ]
     items = [("Home", "/"), ("Parts", path)]
-    desc = "Discontinued knobs, data wheels, LCD housings and other parts for vintage synths and samplers, reverse engineered and reproduced with 3D printing."
+    desc = PARTS_DESC
     return head("3D-Printed Replacement Parts for Vintage Synths | Audio Custom", desc, path, [breadcrumb_ld(items), faq_ld(faq)]) + NAV + f"""
 
 <main>
@@ -583,10 +586,11 @@ def parts_page():
 # ---------------------------------------------------------------- waitlist page
 # Products, the Supabase URL and the anon key live in waitlist/config.js;
 # the cards and checkboxes are rendered from it by waitlist/waitlist.js.
+WAITLIST_DESC = "Join the Audio Custom waitlist for replacement panels and enclosure clones: Roland Space Echo RE-201, Chorus Echo RE-301, Akai MPC2000XL, MPC2000 and Roland TR-909."
 def waitlist_page():
     path = "/waitlist/"
     items = [("Home", "/"), ("Waitlist", path)]
-    desc = "Join the Audio Custom waitlist for replacement panels and enclosure clones: Roland Space Echo RE-201, Chorus Echo RE-301, Akai MPC2000XL, MPC2000 and Roland TR-909."
+    desc = WAITLIST_DESC
     faq = [
         ("Does joining commit me to buy?", "No. It only tells us what you need. When the price and lead time are known we email you, and you decide then."),
         ("When will I hear from you?", "When the price and lead time for the products you picked are known. We don't send newsletters."),
@@ -697,10 +701,11 @@ def waitlist_page():
 """ + contact(heading="Rather just <em>write to us?</em>", subject="Waitlist question", hint="Tell us the instrument and what you need.") + '<script src="/waitlist/config.js" defer></script>\n<script src="/waitlist/waitlist.js" defer></script>\n' + FOOT
 
 # ---------------------------------------------------------------- privacy page
+PRIVACY_DESC = "How Audio Custom handles personal data: email enquiries and the waitlist."
 def privacy_page():
     path = "/privacy/"
     items = [("Home", "/"), ("Privacy", path)]
-    desc = "How Audio Custom handles personal data: email enquiries and the waitlist."
+    desc = PRIVACY_DESC
     return head("Privacy Policy | Audio Custom", desc, path, [breadcrumb_ld(items)]) + NAV + f"""
 
 <main>
@@ -735,6 +740,52 @@ def privacy_page():
 """ + contact(heading="Questions about your <em>data?</em>", subject="Privacy request", hint="Tell us what you'd like us to do with your data.") + FOOT
 
 
+# ---------------------------------------------------------------- llms.txt
+# Plain-text summary for AI assistants (llmstxt.org). Product lines come from PRODUCTS,
+# the home page line from the meta description in index.html (edited by hand).
+# Only facts already on the site: no prices or lead times that the pages don't state.
+STATUS_TEXT = {"available": "available to order", "soon": "coming soon", "in-progress": "in progress"}
+
+def plain(text):
+    return html.unescape(re.sub("<[^>]+>", "", text)).replace("\u2011", "-")
+
+def llms_txt():
+    with open(os.path.join(ROOT, "index.html")) as f:
+        home_desc = re.search(r'<meta name="description" content="([^"]*)"', f.read()).group(1)
+    pages = [("Home", "/", home_desc)]
+    for p in PRODUCTS:
+        status = STATUS_TEXT[p["status"]] + ", " + p.get("price", PRICE_DEFAULT)[0].lower()
+        pages.append((f"{p['brand']} {p['model']} {p['kind']}", f"/{p['slug']}/", f"{p['description']} Status: {status}."))
+    planned = [n for n, url, _, _ in CATALOGUE if url is None]
+    pages += [
+        ("For makers", "/makers/", MAKERS_DESC),
+        ("Replacement parts", "/parts/", PARTS_DESC),
+        ("Waitlist", "/waitlist/", WAITLIST_DESC + (" Planned, no page yet: " + ", ".join(planned) + "." if planned else "")),
+        ("Privacy policy", "/privacy/", PRIVACY_DESC),
+    ]
+    lines = [
+        "# Audio Custom",
+        "",
+        "> Synthesizer panel restoration workshop in Silesia, Poland, since 2013. Restored and replacement faceplates, panels and enclosures for vintage synths and samplers, custom panels for instrument makers, reproduced out-of-production parts. About 99% of the work ships abroad.",
+        "",
+        "## Pages",
+        *[f"- [{plain(name)}]({SITE}{path}): {plain(desc)}" for name, path, desc in pages],
+        "",
+        "## Ordering and contact",
+        "- Available replacement panels: email photos of your current panel and the label on the back of the unit; we confirm the fit and reply with the price, shipping to your country and when it can leave the workshop.",
+        "- Products in progress: join the waitlist; we email you when the price and lead time are known.",
+        "- Restoration, maker panels and parts: tell us the model, what you need and add photos or a sketch with dimensions.",
+        "- Email: custom@audiocustom.pl · Instagram: @audiocustompl · Ships worldwide from Poland.",
+    ]
+    return "\n".join(lines) + "\n"
+
+def write_llms():
+    full = os.path.join(ROOT, "llms.txt")
+    with open(full, "w") as f:
+        f.write(llms_txt())
+    print("wrote", full)
+
+
 if __name__ == "__main__":
     for p in PRODUCTS:
         write(f"/{p['slug']}/", product_page(p))
@@ -742,3 +793,4 @@ if __name__ == "__main__":
     write("/parts/", parts_page())
     write("/waitlist/", waitlist_page())
     write("/privacy/", privacy_page())
+    write_llms()
