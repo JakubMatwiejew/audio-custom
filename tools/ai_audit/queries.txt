@@ -1,0 +1,25 @@
+# Search panel for the monthly AI visibility audit of audiocustom.pl.
+# One query per line. Run each through the assistant's web search (Claude WebSearch, mode standard)
+# and record: date/time, top 10 domains, whether audiocustom.pl appears (position, page).
+# Columns: id | lang | branded | query
+Q01 | en | no  | Roland RE-201 replacement front panel
+Q02 | en | no  | Space Echo RE-201 faceplate
+Q03 | en | no  | Boss RE-301 chorus echo panel replacement
+Q04 | en | no  | Akai MPC2000XL replacement case
+Q05 | en | no  | MPC2000XL top panel
+Q06 | en | no  | custom faceplate vintage synth
+Q07 | en | yes | audiocustom.pl
+Q08 | en | yes | site:audiocustom.pl
+Q09 | en | yes | Audio Custom Space Echo panel
+Q10 | en | no  | RE-201 new front panel reproduction metal
+Q11 | en | no  | Roland RE-301 Chorus Echo faceplate
+Q12 | en | no  | Space Echo RE-201 replacement panel buy
+Q13 | en | no  | MPC2000XL enclosure metal clone
+Q14 | en | no  | custom metal front panels for DIY synth makers Poland
+Q15 | pl | no  | panel zamienny Roland Space Echo RE-201
+Q16 | pl | no  | obudowa Akai MPC2000XL nowa
+Q17 | pl | no  | panele przednie na zamówienie syntezatory DIY
+Q18 | en | no  | synthesizer panel restoration service
+Q19 | en | no  | Roland Jupiter-8 panel restoration
+Q20 | en | no  | Roland TR-909 replacement case enclosure
+Q21 | en | no  | 3D printed replacement knob vintage sampler data wheel
