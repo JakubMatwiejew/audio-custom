@@ -3,7 +3,7 @@
 // The choice is kept in localStorage ("ac-consent": "granted" | "denied").
 // gtag.js is not requested at all until the visitor accepts.
 (function () {
-  var GA_ID = 'G-XXXXXXXXXX'; // GA4 measurement ID: the only place to set it
+  var GA_ID = 'G-CY52CGH8DX'; // GA4 measurement ID: the only place to set it
   var KEY = 'ac-consent';
 
   window.dataLayer = window.dataLayer || [];
