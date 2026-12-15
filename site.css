@@ -1038,3 +1038,34 @@ footer a:hover { color: var(--accent); }
   .wl-row { grid-template-columns: 1fr; }
   .wl-form button[type="submit"] { justify-self: stretch; justify-content: center; }
 }
+
+/* Cookie consent banner (consent.js) */
+.consent {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  max-width: 560px;
+  margin-left: auto;
+  padding: 20px 22px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(20,17,15,0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+}
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.consent p a { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.consent-actions { display: flex; gap: 10px; }
+.consent .btn { padding: 11px 20px; font-size: 12px; }
+@media (max-width: 560px) {
+  .consent { left: 12px; right: 12px; bottom: 12px; }
+  .consent-actions { width: 100%; }
+  .consent .btn { flex: 1; justify-content: center; }
+}

@@ -205,7 +205,18 @@
         method: 'POST', headers, body: JSON.stringify(body), signal: ctrl.signal,
       });
       clearTimeout(timer);
-      if (res.ok) { succeed(); return; }
+      if (res.ok) {
+        // GA4 key event; sent only if the visitor accepted analytics (consent.js). No personal data.
+        if (window.acTrack) {
+          window.acTrack('generate_lead', {
+            lead_source: 'waitlist',
+            products: d.products.join(',') || (d.other_request ? 'other' : ''),
+            product_count: d.products.length,
+          });
+        }
+        succeed();
+        return;
+      }
       let info = {};
       try { info = await res.json(); } catch (_) { /* ignore */ }
       if (String(info.message || '').includes('waitlist_rate_limited')) {
