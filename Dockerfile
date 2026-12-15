@@ -3,7 +3,7 @@
 # (Dockerfile, nginx.conf, tools/, docs/, supabase/, .work/, *.md, *.py) stay out.
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html site.css site.js consent.js robots.txt llms.txt sitemap.xml /usr/share/nginx/html/
+COPY index.html site.css site.js consent.js robots.txt llms.txt sitemap.xml BingSiteAuth.xml /usr/share/nginx/html/
 COPY *.png *.jpg /usr/share/nginx/html/
 COPY space-echo-re-201-panel /usr/share/nginx/html/space-echo-re-201-panel
 COPY chorus-echo-re-301-panel /usr/share/nginx/html/chorus-echo-re-301-panel
